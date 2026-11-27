@@ -336,18 +336,18 @@ export const PUZZLES: Puzzle[] = [
     solution: ['e3f2', 'e1e2', 'f2g1n'],
   },
   {
-    id: 'sicilian-siberian-trap',
+    id: 'sicilian-magnus-smith-trap',
     theme: 'sicilian',
     goal: 'advantage',
-    name: { en: 'Siberian Trap', fr: 'Piège sibérien' },
+    name: { en: 'Magnus Smith Trap', fr: 'Piège Magnus Smith' },
     intro: {
-      en: 'Sicilian, Smith-Morra Gambit: 1.e4 c5 2.d4 cxd4 3.c3 dxc3 4.Nxc3 Nc6 5.Nf3 e6 6.Bc4 Qc7 7.O-O Nf6 8.Qe2 Ng4 9.h3. White chases the knight, but h2 has lost its defender.',
-      fr: 'Sicilienne, gambit Smith-Morra : 1.e4 c5 2.d4 cxd4 3.c3 dxc3 4.Cxc3 Cc6 5.Cf3 e6 6.Fc4 Dc7 7.0-0 Cf6 8.De2 Cg4 9.h3. Les Blancs chassent le cavalier, mais h2 n’a plus de défenseur.',
+      en: 'Open Sicilian: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 d6 6.Bc4 g6 7.Nxc6 bxc6 8.e5 dxe5. Black took back on e5 without a thought: the d-file is open.',
+      fr: 'Sicilienne ouverte : 1.e4 c5 2.Cf3 Cc6 3.d4 cxd4 4.Cxd4 Cf6 5.Cc3 d6 6.Fc4 g6 7.Cxc6 bxc6 8.e5 dxe5. Les Noirs ont repris en e5 sans réfléchir : la colonne d est ouverte.',
     },
     start:
-      'e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 b8c6 g1f3 e7e6 f1c4 d8c7 e1g1 g8f6 d1e2 f6g4 h2h3',
-    fen: 'r1b1kb1r/ppqp1ppp/2n1p3/8/2B1P1n1/2N2N1P/PP2QPP1/R1B2RK1 b kq - 0 9',
-    solution: ['c6d4', 'h3g4', 'd4e2'],
+      'e2e4 c7c5 g1f3 b8c6 d2d4 c5d4 f3d4 g8f6 b1c3 d7d6 f1c4 g7g6 d4c6 b7c6 e4e5 d6e5',
+    fen: 'r1bqkb1r/p3pp1p/2p2np1/4p3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9',
+    solution: ['c4f7', 'e8f7', 'd1d8'],
   },
   {
     id: 'caro-kann-nd6',
