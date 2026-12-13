@@ -113,6 +113,17 @@ export const COURSES: Course[] = [
           'endgame-rook-pawn-king-on-side',
         ],
       },
+      {
+        title: { en: 'Pawns against rook', fr: 'Pions contre tour' },
+        lessons: ['endgame-saavedra', 'endgame-two-pawns-rook'],
+      },
+      {
+        title: {
+          en: 'Rook and pawn against rook',
+          fr: 'Tour et pion contre tour',
+        },
+        lessons: ['endgame-philidor', 'endgame-lucena', 'endgame-vancura'],
+      },
     ],
   },
   // announced: shown as "coming soon" until it has lessons

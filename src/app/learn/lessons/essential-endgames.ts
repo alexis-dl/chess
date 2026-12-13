@@ -1341,4 +1341,246 @@ export const ESSENTIAL_ENDGAME_LESSONS: Lesson[] = [
       },
     ],
   },
+  // ----- pawns against rook -----
+  {
+    id: 'endgame-saavedra',
+    section: 'endgame',
+    endgameTheme: 'rook',
+    course: 'essential-endgames',
+    title: {
+      en: '29. The pawn beats the rook (Saavedra)',
+      fr: '29. Le pion gagne contre la tour (Saavedra)',
+    },
+    summary: {
+      en: 'The most famous underpromotion: a rook, not a queen.',
+      fr: 'La plus célèbre des sous-promotions : une tour, pas une dame.',
+    },
+    steps: [
+      {
+        title: { en: 'Running from the checks', fr: 'Échapper aux échecs' },
+        text: {
+          en: [
+            'Saavedra’s study (1895). The white king walks away from the rook checks towards the pawn: 1.c7 Rd6+ 2.Kb5 Rd5+ 3.Kb4 Rd4+ 4.Kb3 Rd3+ 5.Kc2 Rd4!',
+            'Black’s last trick: on 6.c8=Q? Rc4+! 7.Qxc4 it is stalemate. 6.c8=R! instead threatens Ra8#, and after 6...Ra4 7.Kb3 Black loses the rook or gets mated on c1.',
+          ],
+          fr: [
+            'L’étude de Saavedra (1895). Le roi blanc fuit les échecs de la tour en se rapprochant du pion : 1.c7 Td6+ 2.Rb5 Td5+ 3.Rb4 Td4+ 4.Rb3 Td3+ 5.Rc2 Td4 !',
+            'Dernier piège des Noirs : sur 6.c8=D ? Tc4+ ! 7.Dxc4 c’est pat. 6.c8=T ! menace au contraire Ta8#, et après 6...Ta4 7.Rb3 les Noirs perdent la tour ou sont matés en c1.',
+          ],
+        },
+        fen: '8/8/1KP5/3r4/8/8/8/k7 w - - 0 1',
+        moves: ['c6c7', 'd5d6', 'b6b5', 'd6d5', 'b5b4', 'd5d4', 'b4b3', 'd4d3', 'b3c2', 'd3d4'],
+        shapes: [
+          { from: 'c7', to: 'c8', color: 'green' },
+          { circle: 'c4', color: 'red' },
+        ],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Promote to the right piece', fr: 'Promouvez la bonne pièce' },
+        goal: 'win',
+        fen: '8/2P5/8/8/3r4/8/2K5/k7 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'A queen would be stalemated after ...Rc4+. Think of the corner a8.',
+          fr: 'Une dame serait pat après ...Tc4+. Pensez au coin a8.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-two-pawns-rook',
+    section: 'endgame',
+    endgameTheme: 'rook',
+    course: 'essential-endgames',
+    title: {
+      en: '30. Two connected pawns against a rook',
+      fr: '30. Deux pions liés contre une tour',
+    },
+    summary: {
+      en: 'Without the kings, two connected passed pawns on the sixth rank beat the rook; further back, they fall.',
+      fr: 'Sans les rois, deux pions passés liés en 6e rangée battent la tour ; plus loin, ils tombent.',
+    },
+    steps: [
+      {
+        title: { en: 'White to move: the pawns win', fr: 'Trait aux Blancs : les pions gagnent' },
+        text: {
+          en: [
+            'The kings are too far to take part. With White to move, 1.b6! and the rook can no longer stop both pawns: 1...Kg4 2.b7 Rb1 3.a7, and one of them queens.',
+            'Rule: two connected passed pawns on the sixth rank win against a rook, and so do one on the seventh and the other on the fifth.',
+          ],
+          fr: [
+            'Les rois sont trop loin pour participer. Les Blancs au trait jouent 1.b6 ! et la tour ne peut plus arrêter les deux pions : 1...Rg4 2.b7 Tb1 3.a7, et l’un des deux va à dame.',
+            'À retenir : deux pions passés liés en 6e rangée gagnent contre une tour, de même qu’un pion en 7e et l’autre en 5e.',
+          ],
+        },
+        fen: '8/8/P7/1P5k/8/8/7K/5r2 w - - 0 1',
+        moves: ['b5b6', 'h5g4', 'b6b7', 'f1b1', 'a6a7'],
+        shapes: [{ from: 'a7', to: 'a8', color: 'green' }],
+      },
+      {
+        title: { en: 'Black to move: the rook wins', fr: 'Trait aux Noirs : la tour gagne' },
+        text: {
+          en: [
+            'With Black to move, the rook gets behind the pawns in time: 1...Ra1 2.Kg2 Ra5! 3.Kf3 Rxb5, and the a-pawn falls next.',
+            'When the pawns are not advanced enough and the rook attacks them from behind, they are lost. With the rook in front of them (on a8), the pawns are blocked and the race of the kings decides.',
+          ],
+          fr: [
+            'Les Noirs au trait, la tour passe derrière les pions à temps : 1...Ta1 2.Rg2 Ta5 ! 3.Rf3 Txb5, et le pion a tombe ensuite.',
+            'Quand les pions ne sont pas assez avancés et que la tour les attaque par derrière, ils sont perdus. Avec la tour devant eux (en a8), les pions sont bloqués et c’est la course des rois qui décide.',
+          ],
+        },
+        fen: '8/8/P7/1P5k/8/8/7K/5r2 b - - 0 1',
+        moves: ['f1a1', 'h2g2', 'a1a5', 'g2f3', 'a5b5'],
+        shapes: [{ circle: 'b5', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Win the pawns with the rook', fr: 'Gagnez les pions avec la tour' },
+        goal: 'win',
+        fen: '8/8/P7/1P5k/8/8/7K/5r2 b - - 0 1',
+        player: 'black',
+        hint: {
+          en: 'Get behind the pawns, then attack them from the side.',
+          fr: 'Passez derrière les pions, puis attaquez-les par le côté.',
+        },
+      },
+    ],
+  },
+
+  // ----- rook and pawn against rook -----
+  {
+    id: 'endgame-philidor',
+    section: 'endgame',
+    endgameTheme: 'rook',
+    course: 'essential-endgames',
+    title: {
+      en: '52. The Philidor position',
+      fr: '52. La position de Philidor',
+    },
+    summary: {
+      en: 'The basic defence: the rook on the third rank, then checks from behind.',
+      fr: 'La défense de base : la tour sur la troisième rangée, puis des échecs par derrière.',
+    },
+    steps: [
+      {
+        title: { en: 'The rook on the sixth rank', fr: 'La tour sur la sixième rangée' },
+        text: {
+          en: [
+            'The defending king stands on the promotion square, and the rook on the sixth rank (the third rank from Black’s side) keeps the white king out of it.',
+            'As long as the pawn stays on e5, the rook waits on the sixth rank. As soon as it advances to e6, the white king has no shelter any more: the rook goes to the first rank and checks from behind. 1...Rh6 2.e6 Rh1! 3.Kf6 Rf1+ 4.Ke5 Re1+.',
+          ],
+          fr: [
+            'Le roi défenseur est sur la case de promotion, et la tour sur la sixième rangée (la troisième vue des Noirs) empêche le roi blanc d’y entrer.',
+            'Tant que le pion reste en e5, la tour attend sur la sixième rangée. Dès qu’il avance en e6, le roi blanc n’a plus d’abri : la tour descend sur la première rangée et donne des échecs par derrière. 1...Th6 2.e6 Th1 ! 3.Rf6 Tf1+ 4.Re5 Te1+.',
+          ],
+        },
+        fen: '4k3/1R6/r7/4PK2/8/8/8/8 b - - 0 1',
+        moves: ['a6h6', 'e5e6', 'h6h1', 'f5f6', 'h1f1', 'f6e5', 'f1e1'],
+        shapes: [{ from: 'e1', to: 'e5', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Hold the Philidor', fr: 'Tenez la position de Philidor' },
+        goal: 'draw',
+        fen: '4k3/1R6/r7/4PK2/8/8/8/8 b - - 0 1',
+        player: 'black',
+        hint: {
+          en: 'Keep the rook on the sixth rank until the pawn advances.',
+          fr: 'Gardez la tour sur la sixième rangée jusqu’à ce que le pion avance.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-lucena',
+    section: 'endgame',
+    endgameTheme: 'rook',
+    course: 'essential-endgames',
+    title: {
+      en: '53. Lucena: building a bridge',
+      fr: '53. Lucena : le pont',
+    },
+    summary: {
+      en: 'The basic win: cut the king off, then shelter your king from the checks with the rook.',
+      fr: 'Le gain de base : couper le roi, puis abriter son roi des échecs avec la tour.',
+    },
+    steps: [
+      {
+        title: { en: 'Building the bridge', fr: 'Construire le pont' },
+        text: {
+          en: [
+            'The white king is stuck in front of its pawn, and the black rook stops it from leaving through the c-file. First, push the black king away: 1.Rd1+ Ke7. Then 2.Rd4!: the rook goes to the fourth rank, where it will block the checks.',
+            '2...Rc1 3.Ka7 Ra1+ 4.Kb6 Rb1+ 5.Ka6 Ra1+ 6.Kb5 Rb1+ 7.Rb4: the bridge is built, the checks are over and the pawn queens.',
+          ],
+          fr: [
+            'Le roi blanc est coincé devant son pion, et la tour noire l’empêche de sortir par la colonne c. D’abord, repoussez le roi noir : 1.Td1+ Re7. Puis 2.Td4 ! : la tour se place sur la quatrième rangée, d’où elle bloquera les échecs.',
+            '2...Tc1 3.Ra7 Ta1+ 4.Rb6 Tb1+ 5.Ra6 Ta1+ 6.Rb5 Tb1+ 7.Tb4 : le pont est construit, les échecs s’arrêtent et le pion va à dame.',
+          ],
+        },
+        fen: '1K6/1P1k4/8/8/8/8/2r5/5R2 w - - 0 1',
+        moves: ['f1d1', 'd7e7', 'd1d4', 'c2c1', 'b8a7', 'c1a1', 'a7b6', 'a1b1', 'b6a6', 'b1a1', 'a6b5', 'a1b1', 'd4b4'],
+        shapes: [{ circle: 'b4', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Win the Lucena', fr: 'Gagnez la Lucena' },
+        goal: 'win',
+        fen: '1K6/1P1k4/8/8/8/8/2r5/5R2 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Cut the king off by one more file, then build the bridge on the fourth rank.',
+          fr: 'Coupez le roi d’une colonne de plus, puis construisez le pont sur la quatrième rangée.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-vancura',
+    section: 'endgame',
+    endgameTheme: 'rook',
+    course: 'essential-endgames',
+    title: {
+      en: '66. The Vancura defence',
+      fr: '66. La défense Vancura',
+    },
+    summary: {
+      en: 'Against a rook pawn with the rook in front of it, attack the pawn from the side.',
+      fr: 'Contre un pion-tour avec la tour devant lui, attaquer le pion par le côté.',
+    },
+    steps: [
+      {
+        title: { en: 'The rook on the side', fr: 'La tour sur le côté' },
+        text: {
+          en: [
+            'The white rook stands in front of its pawn, and the black rook attacks the pawn from the side, on the sixth rank. The white rook is tied to the defence of the pawn, and the white king cannot come closer without receiving checks from the side.',
+            '1...Rf5+ 2.Kc6 Rf6+ 3.Kc5 Rf5+: White gets nowhere. If the pawn advances to a7, the black king on g7 keeps the rook from leaving a8.',
+          ],
+          fr: [
+            'La tour blanche est devant son pion, et la tour noire attaque le pion par le côté, sur la sixième rangée. La tour blanche est attachée à la défense du pion, et le roi blanc ne peut pas se rapprocher sans subir des échecs latéraux.',
+            '1...Tf5+ 2.Rc6 Tf6+ 3.Rc5 Tf5+ : les Blancs n’avancent pas. Si le pion va en a7, le roi noir en g7 empêche la tour de quitter a8.',
+          ],
+        },
+        fen: 'R7/6k1/P4r2/1K6/8/8/8/8 b - - 0 1',
+        moves: ['f6f5', 'b5c6', 'f5f6', 'c6c5', 'f6f5'],
+        shapes: [{ from: 'f6', to: 'a6', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Hold the Vancura', fr: 'Tenez la défense Vancura' },
+        goal: 'draw',
+        fen: 'R7/6k1/P4r2/1K6/8/8/8/8 b - - 0 1',
+        player: 'black',
+        hint: {
+          en: 'Keep attacking the pawn from the side, and keep your king on g7 or h7.',
+          fr: 'Continuez d’attaquer le pion par le côté, et gardez votre roi en g7 ou h7.',
+        },
+      },
+    ],
+  },
 ];
