@@ -1583,4 +1583,74 @@ export const ESSENTIAL_ENDGAME_LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'endgame-pawn-breakthrough',
+    section: 'endgame',
+    endgameTheme: 'pawn',
+    course: 'essential-endgames',
+    title: {
+      en: '92. The pawn breakthrough',
+      fr: '92. La rupture de pions',
+    },
+    summary: {
+      en: 'With the kings far away, a pawn sacrifice opens the way for a passed pawn.',
+      fr: 'Avec les rois loin, un sacrifice de pion ouvre la voie à un pion passé.',
+    },
+    steps: [
+      {
+        title: { en: 'Three against three', fr: 'Trois contre trois' },
+        text: {
+          en: [
+            'White to move: 1.b6! axb6 2.c6! bxc6 3.a6, and the a-pawn cannot be stopped (after 1...cxb6, 2.a6! bxa6 3.c6 works the same way).',
+            'With Black to move, 1...b6! stops the breakthrough: the pawns are exchanged and it is a draw.',
+          ],
+          fr: [
+            'Les Blancs au trait : 1.b6 ! axb6 2.c6 ! bxc6 3.a6, et le pion a est imparable (après 1...cxb6, 2.a6 ! bxa6 3.c6 marche de la même façon).',
+            'Les Noirs au trait, 1...b6 ! empêche la rupture : les pions s’échangent et c’est nulle.',
+          ],
+        },
+        fen: '8/ppp5/8/PPP5/8/4k3/8/4K3 w - - 0 1',
+        moves: ['b5b6', 'a7b6', 'c5c6', 'b7c6', 'a5a6'],
+        shapes: [{ from: 'a6', to: 'a8', color: 'green' }],
+      },
+      {
+        title: { en: 'On the kingside', fr: 'Côté roi' },
+        text: {
+          en: [
+            '1.h6! Ke4 2.g6 f4 3.gxh7, and the h-pawn queens. The black king is too far, and the f-pawn is too slow.',
+            'With Black to move, 1...f4 2.Kf3 Kf5 3.g6 hxg6 4.h6 Kf6 holds: the black king catches the h-pawn in time.',
+          ],
+          fr: [
+            '1.h6 ! Re4 2.g6 f4 3.gxh7, et le pion h va à dame. Le roi noir est trop loin, et le pion f trop lent.',
+            'Les Noirs au trait, 1...f4 2.Rf3 Rf5 3.g6 hxg6 4.h6 Rf6 tient : le roi noir rattrape le pion h à temps.',
+          ],
+        },
+        fen: '8/7p/8/4kpPP/8/8/4K3/8 w - - 0 1',
+        moves: ['h5h6', 'e5e4', 'g5g6', 'f5f4', 'g6h7'],
+        shapes: [{ from: 'h7', to: 'h8', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Break through on the queenside', fr: 'Percez à l’aile dame' },
+        goal: 'win',
+        fen: '8/ppp5/8/PPP5/8/4k3/8/4K3 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Sacrifice the middle pawn first.',
+          fr: 'Sacrifiez d’abord le pion du milieu.',
+        },
+      },
+      {
+        title: { en: 'Break through on the kingside', fr: 'Percez à l’aile roi' },
+        goal: 'win',
+        fen: '8/7p/8/4kpPP/8/8/4K3/8 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Push the pawn that is not blocked.',
+          fr: 'Poussez le pion qui n’est pas bloqué.',
+        },
+      },
+    ],
+  },
 ];

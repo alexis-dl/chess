@@ -70,6 +70,7 @@ export const COURSES: Course[] = [
           'endgame-key-squares',
           'endgame-rook-pawn',
           'endgame-shut-in-king',
+          'endgame-pawn-breakthrough',
         ],
       },
       {
