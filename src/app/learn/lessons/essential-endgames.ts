@@ -1068,4 +1068,277 @@ export const ESSENTIAL_ENDGAME_LESSONS: Lesson[] = [
       },
     ],
   },
+  // ----- rook against pawn -----
+  {
+    id: 'endgame-rook-pawn-count-tempi',
+    section: 'endgame',
+    endgameTheme: 'rook',
+    course: 'essential-endgames',
+    title: {
+      en: '21. Rook against pawn: count the tempi',
+      fr: '21. Tour contre pion : compter les temps',
+    },
+    summary: {
+      en: 'When the kings do not get in each other’s way, counting moves gives the result.',
+      fr: 'Quand les rois ne se gênent pas, compter les coups donne le résultat.',
+    },
+    steps: [
+      {
+        title: { en: 'White to move wins', fr: 'Trait aux Blancs : gain' },
+        text: {
+          en: [
+            'Count the moves each side needs. White wants to control the promotion square c1 twice (king and rook): 4 king moves and 1 rook move, 5 in all. Black needs 2 king moves and 3 pawn moves to escort the pawn to c1, also 5.',
+            'With White to move, White is one tempo ahead: 1.Kg5 Kc5 2.Kf4 Kc6 3.Rd8 Kb5 4.Rc8 Ka6 5.Rxc4, and the pawn is lost.',
+          ],
+          fr: [
+            'Comptez les coups nécessaires à chaque camp. Les Blancs veulent contrôler deux fois la case de promotion c1 (roi et tour) : 4 coups de roi et 1 de tour, 5 en tout. Les Noirs ont besoin de 2 coups de roi et 3 de pion pour escorter le pion jusqu’en c1, 5 aussi.',
+            'Les Blancs au trait ont un temps d’avance : 1.Rg5 Rc5 2.Rf4 Rc6 3.Td8 Rb5 4.Tc8 Ra6 5.Txc4, et le pion est perdu.',
+          ],
+        },
+        fen: '4R3/8/7K/8/1kp5/8/8/8 w - - 0 1',
+        moves: ['h6g5', 'b4c5', 'g5f4', 'c5c6', 'e8d8', 'c6b5', 'd8c8', 'b5a6', 'c8c4'],
+        shapes: [{ circle: 'c4', color: 'green' }],
+      },
+      {
+        title: { en: 'Black to move draws', fr: 'Trait aux Noirs : nulle' },
+        text: {
+          en: [
+            'With Black to move, Black is the one a tempo ahead: 1...c3 2.Rc8 Kb3 3.Kg5 c2 4.Kf4 Kb2, and White has to give the rook for the pawn.',
+            'In rook against pawn endings, count the moves before choosing a plan: a single tempo decides.',
+          ],
+          fr: [
+            'Les Noirs au trait, ce sont eux qui ont un temps d’avance : 1...c3 2.Tc8 Rb3 3.Rg5 c2 4.Rf4 Rb2, et les Blancs devront donner la tour pour le pion.',
+            'Dans les finales tour contre pion, comptez les coups avant de choisir un plan : un seul temps décide.',
+          ],
+        },
+        fen: '4R3/8/7K/8/1kp5/8/8/8 b - - 0 1',
+        moves: ['c4c3', 'e8c8', 'b4b3', 'h6g5', 'c3c2', 'g5f4', 'b3b2', 'c8b8', 'b2c3', 'b8c8'],
+        shapes: [{ circle: 'c1', color: 'red' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Win the tempo race', fr: 'Gagnez la course aux temps' },
+        goal: 'win',
+        fen: '4R3/8/7K/8/1kp5/8/8/8 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Bring the king first, and put the rook behind the pawn.',
+          fr: 'Ramenez d’abord le roi, et placez la tour derrière le pion.',
+        },
+      },
+      {
+        title: { en: 'Hold with the pawn', fr: 'Tenez avec le pion' },
+        goal: 'draw',
+        fen: '4R3/8/7K/8/1kp5/8/8/8 b - - 0 1',
+        player: 'black',
+        hint: {
+          en: 'Push at once, with your king next to the pawn.',
+          fr: 'Poussez tout de suite, avec votre roi à côté du pion.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-rook-pawn-horizontal-cut',
+    section: 'endgame',
+    endgameTheme: 'rook',
+    course: 'essential-endgames',
+    title: {
+      en: '22. Cutting the king off along a rank',
+      fr: '22. Coupure horizontale du roi',
+    },
+    summary: {
+      en: 'The rook cuts the king off along a rank, while the attacking king comes to win the pawn.',
+      fr: 'La tour coupe le roi sur une rangée, pendant que le roi attaquant vient gagner le pion.',
+    },
+    steps: [
+      {
+        title: { en: 'The cut on the fifth rank', fr: 'La coupure en 5e rangée' },
+        text: {
+          en: [
+            '1.Rg5! cuts the black king off on the sixth rank: it can no longer come down to escort its pawn. The white king walks over: 1...a4 2.Kg7 Ka6 3.Kf6 Kb6 4.Re5 and so on, and the pawn falls.',
+            'This works when the king and its pawn have not yet crossed the middle of the board.',
+          ],
+          fr: [
+            '1.Tg5 ! coupe le roi noir sur la sixième rangée : il ne peut plus descendre escorter son pion. Le roi blanc arrive : 1...a4 2.Rg7 Ra6 3.Rf6 Rb6 4.Te5 et ainsi de suite, et le pion tombe.',
+            'Cela marche quand le roi et son pion n’ont pas encore traversé le milieu de l’échiquier.',
+          ],
+        },
+        fen: '7K/6R1/1k6/p7/8/8/8/8 w - - 0 1',
+        moves: ['g7g5', 'a5a4', 'h8g7', 'b6a6', 'g7f6', 'a6b6', 'g5e5', 'b6a6', 'f6e7', 'a6b6', 'e7d6', 'b6a6', 'd6c6', 'a4a3'],
+        shapes: [{ from: 'g5', to: 'a5', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Cut the king off', fr: 'Coupez le roi' },
+        goal: 'win',
+        fen: '7K/6R1/1k6/p7/8/8/8/8 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Cut the king off along a rank first, then bring your king.',
+          fr: 'Coupez d’abord le roi sur une rangée, puis amenez votre roi.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-rook-pawn-king-behind',
+    section: 'endgame',
+    endgameTheme: 'rook',
+    course: 'essential-endgames',
+    title: {
+      en: '23. The attacking king behind the pawn',
+      fr: '23. Le roi du camp fort derrière le pion',
+    },
+    summary: {
+      en: 'Outflank the king when it is on the fifth rank; on the fourth, the pawn draws.',
+      fr: 'Contourner le roi quand il est en 5e rangée ; en 4e rangée, le pion fait nulle.',
+    },
+    steps: [
+      {
+        title: { en: 'Outflanking', fr: 'Le contournement' },
+        text: {
+          en: [
+            'The black king is on the fifth rank. The white king goes around it to reach the pawn from the side, and the rook comes behind the pawn.',
+            '1.Kc7 Kd4 2.Kb6 c4 3.Kb5 c3 4.Rc7 Kd3 5.Kb4 Kd4 6.Rxc3.',
+          ],
+          fr: [
+            'Le roi noir est en cinquième rangée. Le roi blanc le contourne pour atteindre le pion par le côté, et la tour se place derrière le pion.',
+            '1.Rc7 Rd4 2.Rb6 c4 3.Rb5 c3 4.Tc7 Rd3 5.Rb4 Rd4 6.Txc3.',
+          ],
+        },
+        fen: '8/3K3R/8/2pk4/8/8/8/8 w - - 0 1',
+        moves: ['d7c7', 'd5d4', 'c7b6', 'c5c4', 'b6b5', 'c4c3', 'h7c7', 'd4d3', 'b5b4', 'd3d4', 'c7c3'],
+        shapes: [{ circle: 'c3', color: 'green' }],
+      },
+      {
+        title: {
+          en: 'One rank further: a draw',
+          fr: 'Une rangée plus loin : nulle',
+        },
+        text: {
+          en: [
+            'With the black king and pawn one rank further (king on the fourth rank), the white king is too late: 1.Rh4+ Kc3 2.Kb5 b3 3.Rh3+ Kc2 4.Kb4 b2 5.Rh2+ Kb1, and Black holds.',
+            'At the very end, Black may have to promote to a knight: a queen could be mated, while rook against a knight next to its king is a draw (lesson 8).',
+          ],
+          fr: [
+            'Avec le roi et le pion noirs une rangée plus loin (roi en 4e rangée), le roi blanc arrive trop tard : 1.Th4+ Rc3 2.Rb5 b3 3.Th3+ Rc2 4.Rb4 b2 5.Th2+ Rb1, et les Noirs tiennent.',
+            'Tout à la fin, les Noirs doivent parfois promouvoir en cavalier : une dame pourrait se faire mater, alors que tour contre cavalier collé à son roi fait nulle (leçon 8).',
+          ],
+        },
+        fen: '7R/8/2K5/8/1pk5/8/8/8 w - - 0 1',
+        moves: ['h8h4', 'c4c3', 'c6b5', 'b4b3', 'h4h3', 'c3c2', 'b5b4', 'b3b2', 'h3h2', 'c2b1'],
+        shapes: [{ circle: 'b2', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Outflank the king', fr: 'Contournez le roi' },
+        goal: 'win',
+        fen: '8/3K3R/8/2pk4/8/8/8/8 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Go around the black king, and put the rook behind the pawn.',
+          fr: 'Contournez le roi noir, et placez la tour derrière le pion.',
+        },
+      },
+      {
+        title: { en: 'Escort the pawn', fr: 'Escortez le pion' },
+        goal: 'draw',
+        fen: '7R/8/2K5/8/1pk5/8/8/8 w - - 0 1',
+        player: 'black',
+        hint: {
+          en: 'White moves first. Keep your king next to the pawn all the way.',
+          fr: 'Les Blancs jouent d’abord. Gardez votre roi près du pion jusqu’au bout.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-rook-pawn-king-on-side',
+    section: 'endgame',
+    endgameTheme: 'rook',
+    course: 'essential-endgames',
+    title: {
+      en: '24. The attacking king on the side',
+      fr: '24. Le roi du camp fort sur le côté',
+    },
+    summary: {
+      en: 'Shoulder-charging, and rook checks that win tempi.',
+      fr: 'La charge de l’épaule, et les échecs de tour qui gagnent des temps.',
+    },
+    steps: [
+      {
+        title: { en: 'The shoulder charge', fr: 'La charge de l’épaule' },
+        text: {
+          en: [
+            'The white king takes the opposition from the side and pushes the black king away from its pawn with its shoulder: 1.Kg4! Ke3 2.Kg3 d3 3.Re1+ Kd4 4.Kf3 d2, and the rook wins the pawn.',
+          ],
+          fr: [
+            'Le roi blanc prend l’opposition sur le côté et écarte le roi noir de son pion d’un coup d’épaule : 1.Rg4 ! Re3 2.Rg3 d3 3.Te1+ Rd4 4.Rf3 d2, et la tour gagne le pion.',
+          ],
+        },
+        fen: '8/8/8/7K/3pk3/8/8/3R4 w - - 0 1',
+        moves: ['h5g4', 'e4e3', 'g4g3', 'd4d3', 'd1e1', 'e3d4', 'g3f3', 'd3d2', 'e1a1', 'd4d3', 'a1d1', 'd3d4', 'd1d2'],
+        shapes: [{ circle: 'd2', color: 'green' }],
+      },
+      {
+        title: { en: 'Checks that win tempi', fr: 'Des échecs qui gagnent des temps' },
+        text: {
+          en: [
+            'The rook checks the black king to gain time. The king cannot step onto the g-file in front of its pawn without blocking it, which would give White a free tempo.',
+            '1...Ke3 2.Rg8 Kf3 3.Kd3 Kf4 4.Ke2 Ke5 5.Rxg4.',
+          ],
+          fr: [
+            'La tour fait échec au roi noir pour gagner du temps. Le roi ne peut pas se placer sur la colonne g devant son pion sans le bloquer, ce qui offrirait un temps aux Blancs.',
+            '1...Re3 2.Tg8 Rf3 3.Rd3 Rf4 4.Re2 Re5 5.Txg4.',
+          ],
+        },
+        fen: '5R2/8/8/8/2K3p1/8/5k2/8 b - - 0 1',
+        moves: ['f2e3', 'f8g8', 'e3f3', 'c4d3', 'f3f4', 'd3e2', 'f4e5', 'g8g4'],
+        shapes: [{ circle: 'g4', color: 'green' }],
+      },
+      {
+        title: {
+          en: 'A check from the side, then from behind',
+          fr: 'Un échec latéral, puis par derrière',
+        },
+        text: {
+          en: [
+            '1.Ra2+! forces the black king to f3, in opposition to the white king. The rook then goes behind the pawn, and the king can be forced in front of its pawn again: 1...Kf3 2.Ra6 Kf2 3.Rf6+ Ke3 4.Kg3.',
+          ],
+          fr: [
+            '1.Ta2+ ! force le roi noir en f3, en opposition avec le roi blanc. La tour revient ensuite derrière le pion, et le roi pourra de nouveau être forcé devant son pion : 1...Rf3 2.Ta6 Rf2 3.Tf6+ Re3 4.Rg3.',
+          ],
+        },
+        fen: '8/8/8/8/4p3/7K/5k2/R7 w - - 0 1',
+        moves: ['a1a2', 'f2f3', 'a2a6', 'f3f2', 'a6f6', 'f2e3', 'h3g3'],
+        shapes: [{ from: 'f6', to: 'f1', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Charge with the shoulder', fr: 'Chargez de l’épaule' },
+        goal: 'win',
+        fen: '8/8/8/7K/3pk3/8/8/3R4 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Take the opposition from the side with your king.',
+          fr: 'Prenez l’opposition sur le côté avec votre roi.',
+        },
+      },
+      {
+        title: { en: 'Check from the side', fr: 'Échec latéral' },
+        goal: 'win',
+        fen: '8/8/8/8/4p3/7K/5k2/R7 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'A check from the side first, then the rook goes behind the pawn.',
+          fr: 'D’abord un échec latéral, puis la tour passe derrière le pion.',
+        },
+      },
+    ],
+  },
 ];
