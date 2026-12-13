@@ -573,4 +573,249 @@ export const ESSENTIAL_ENDGAME_LESSONS: Lesson[] = [
       },
     ],
   },
+  // ----- knight against pawn -----
+  {
+    id: 'endgame-knight-pawn-knight-pawn',
+    section: 'endgame',
+    endgameTheme: 'minor-piece',
+    course: 'essential-endgames',
+    title: {
+      en: '11. Knight against a knight pawn on the seventh rank',
+      fr: '11. Cavalier contre pion-cavalier en 7e rangée',
+    },
+    summary: {
+      en: 'Near the edge, the knight lacks the squares to control the promotion square: the pawn queens.',
+      fr: 'Près du bord, le cavalier manque de cases pour contrôler la case de promotion : le pion passe.',
+    },
+    steps: [
+      {
+        title: { en: 'No room for the knight', fr: 'Pas de place pour le cavalier' },
+        text: {
+          en: [
+            'Against a central pawn on the seventh rank, a knight can often hold by controlling the promotion square from the side and forking the king if it leaves. Against a knight pawn, the edge of the board gets in the way.',
+            'Here 1.Kg3 Kc2 and the pawn queens next move: from e4, the knight can reach neither b1 nor a square giving a fork. White is lost.',
+          ],
+          fr: [
+            'Contre un pion central en 7e rangée, un cavalier peut souvent tenir en contrôlant la case de promotion par le côté et en faisant une fourchette si le roi s’en va. Contre un pion-cavalier, le bord de l’échiquier le gêne.',
+            'Ici 1.Rg3 Rc2 et le pion va à dame au coup suivant : depuis e4, le cavalier n’atteint ni b1 ni une case de fourchette. Les Blancs sont perdus.',
+          ],
+        },
+        fen: '8/8/8/8/4N3/8/1p5K/1k6 w - - 0 1',
+        moves: ['h2g3', 'b1c2'],
+        shapes: [{ from: 'b2', to: 'b1', color: 'red' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Queen the knight pawn', fr: 'Menez le pion-cavalier à dame' },
+        goal: 'win',
+        fen: '8/8/8/8/4N3/8/1p5K/1k6 w - - 0 1',
+        player: 'black',
+        hint: {
+          en: 'White moves first. Free b1 for the pawn, and watch out for knight forks.',
+          fr: 'Les Blancs jouent d’abord. Libérez b1 pour le pion, et méfiez-vous des fourchettes.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-knight-rook-pawn-sixth',
+    section: 'endgame',
+    endgameTheme: 'minor-piece',
+    course: 'essential-endgames',
+    title: {
+      en: '12. Knight against a rook pawn on the sixth rank',
+      fr: '12. Cavalier contre pion-tour en 6e rangée',
+    },
+    summary: {
+      en: 'The knight holds by circling around the pawn: the carousel.',
+      fr: 'Le cavalier tient en tournant autour du pion : le carrousel.',
+    },
+    steps: [
+      {
+        title: { en: 'The carousel', fr: 'Le carrousel' },
+        text: {
+          en: [
+            'The white king is far away, but the knight holds alone: 1.Ng4+! and it keeps circling on g4, e3, f1 and h2, always controlling the square in front of the pawn or giving check.',
+            'The knight draws against a rook pawn on the sixth rank if it can stand in front of it, or at least enter this circuit. On f3 instead, it would be lost.',
+          ],
+          fr: [
+            'Le roi blanc est loin, mais le cavalier tient seul : 1.Cg4+ ! et il tourne en g4, e3, f1 et h2, en contrôlant toujours la case devant le pion ou en donnant échec.',
+            'Le cavalier annule contre un pion-tour en 6e rangée s’il peut se placer devant lui, ou au moins entrer dans ce circuit. En f3, il aurait perdu.',
+          ],
+        },
+        fen: '8/8/K7/4N3/8/7p/7k/8 w - - 0 1',
+        moves: ['e5g4', 'h2g3', 'g4e3', 'g3f4', 'e3f1', 'f4f3', 'f1h2', 'f3f2', 'h2g4'],
+        shapes: [
+          { circle: 'g4', color: 'green' },
+          { circle: 'e3', color: 'green' },
+          { circle: 'f1', color: 'green' },
+          { circle: 'h2', color: 'green' },
+        ],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Turn the carousel', fr: 'Faites tourner le carrousel' },
+        goal: 'draw',
+        fen: '8/8/K7/4N3/8/7p/7k/8 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Start with a check, then keep the knight on the g4-e3-f1-h2 circuit.',
+          fr: 'Commencez par un échec, puis gardez le cavalier sur le circuit g4-e3-f1-h2.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-knight-rook-pawn-seventh',
+    section: 'endgame',
+    endgameTheme: 'minor-piece',
+    course: 'essential-endgames',
+    title: {
+      en: '13. Knight against a rook pawn on the seventh rank',
+      fr: '13. Cavalier contre pion-tour en 7e rangée',
+    },
+    summary: {
+      en: 'Alone, the knight cannot stop it, but a barrier can hold until the king comes back.',
+      fr: 'Seul, le cavalier ne peut pas l’arrêter, mais une barrière peut tenir jusqu’au retour du roi.',
+    },
+    steps: [
+      {
+        title: { en: 'The barrier', fr: 'La barrière' },
+        text: {
+          en: [
+            'The knight on g3 controls e2 and e4: the black king cannot go straight to g2 and has to walk around this barrier. Meanwhile, the white king comes back.',
+            '1.Ka7 Kd4 2.Kb6 Ke5 3.Kc5 Kf4 4.Nh1 Kf3 5.Kd4 Kg2 6.Ke3 Kxh1 7.Kf2: the black king is shut in the corner, stalemate.',
+          ],
+          fr: [
+            'Le cavalier g3 contrôle e2 et e4 : le roi noir ne peut pas aller directement en g2 et doit contourner cette barrière. Pendant ce temps, le roi blanc revient.',
+            '1.Ra7 Rd4 2.Rb6 Re5 3.Rc5 Rf4 4.Ch1 Rf3 5.Rd4 Rg2 6.Re3 Rxh1 7.Rf2 : le roi noir est enfermé dans le coin, pat.',
+          ],
+        },
+        fen: 'K7/8/8/8/8/3k2N1/7p/8 w - - 0 1',
+        moves: ['a8a7', 'd3d4', 'a7b6', 'd4e5', 'b6c5', 'e5f4', 'g3h1', 'f4f3', 'c5d4', 'f3g2', 'd4e3', 'g2h1', 'e3f2'],
+        shapes: [{ circle: 'h1', color: 'green' }],
+      },
+      {
+        title: { en: 'The knight in the corner', fr: 'Le cavalier dans le coin' },
+        text: {
+          en: [
+            'With the knight on h1, in front of the pawn, and the white king close by, Black can do nothing: taking the knight shuts the black king in the corner.',
+            'Rule: the knight alone cannot stop a rook pawn on the seventh rank, but its barrier can buy the time the king needs to come back.',
+          ],
+          fr: [
+            'Avec le cavalier en h1, devant le pion, et le roi blanc tout près, les Noirs ne peuvent rien : prendre le cavalier enferme le roi noir dans le coin.',
+            'À retenir : le cavalier seul ne peut pas arrêter un pion-tour en 7e rangée, mais sa barrière peut faire gagner le temps nécessaire au retour du roi.',
+          ],
+        },
+        fen: '8/8/8/8/8/4K3/6kp/7N b - - 0 1',
+        moves: ['g2g1', 'e3e2', 'g1g2', 'e2e3'],
+        shapes: [{ circle: 'h1', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Hold with the barrier', fr: 'Tenez avec la barrière' },
+        goal: 'draw',
+        fen: 'K7/8/8/8/8/3k2N1/7p/8 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Bring the king back at once; the knight goes to h1 only when it has to.',
+          fr: 'Ramenez le roi tout de suite ; le cavalier ne va en h1 que lorsqu’il le faut.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-knight-mates',
+    section: 'endgame',
+    endgameTheme: 'minor-piece',
+    course: 'essential-endgames',
+    title: {
+      en: '14. The knight mates against a pawn',
+      fr: '14. Le cavalier fait mat contre un pion',
+    },
+    summary: {
+      en: 'A rare case: the pawn blocks its own king, and the knight mates.',
+      fr: 'Un cas rare : le pion bloque son propre roi, et le cavalier fait mat.',
+    },
+    steps: [
+      {
+        title: { en: 'Forced to push', fr: 'Obligé de pousser' },
+        text: {
+          en: [
+            'The black king is stuck in the corner. 1.Nc1! takes away its last move: Black has to push 1...a2, and the pawn now blocks a2.',
+            '2.Nb3#. With a pawn, Black loses where a lone king would only be stalemated.',
+          ],
+          fr: [
+            'Le roi noir est coincé dans le coin. 1.Cc1 ! lui enlève son dernier coup : les Noirs doivent pousser 1...a2, et le pion bouche maintenant a2.',
+            '2.Cb3#. Avec un pion, les Noirs perdent là où un roi seul serait seulement pat.',
+          ],
+        },
+        fen: '8/8/8/8/8/p7/2K1N3/k7 w - - 0 1',
+        moves: ['e2c1', 'a3a2', 'c1b3'],
+        shapes: [{ circle: 'a1', color: 'red' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Mate with the knight', fr: 'Matez avec le cavalier' },
+        goal: 'win',
+        fen: '8/8/8/8/8/p7/2K1N3/k7 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Leave Black only the pawn move.',
+          fr: 'Ne laissez aux Noirs que le coup de pion.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-knight-idiot-square',
+    section: 'endgame',
+    endgameTheme: 'minor-piece',
+    course: 'essential-endgames',
+    title: {
+      en: '15. The knight’s worst square',
+      fr: '15. La case idiote du cavalier',
+    },
+    summary: {
+      en: 'On b7 (or b2, g2, g7), the knight is so badly placed that it cannot stop a rook pawn.',
+      fr: 'En b7 (ou b2, g2, g7), le cavalier est si mal placé qu’il ne peut pas arrêter un pion-tour.',
+    },
+    steps: [
+      {
+        title: { en: 'The worst square', fr: 'La pire case' },
+        text: {
+          en: [
+            'b7, b2, g2 and g7, next to the corners, are the knight’s worst squares: from there it controls almost nothing useful.',
+            'By the rule of the square, the black king on d8 could catch the a-pawn, but the knight is in the way and cannot help: 1.a6 Kd7 2.a7, and the pawn queens.',
+          ],
+          fr: [
+            'b7, b2, g2 et g7, à côté des coins, sont les pires cases du cavalier : de là, il ne contrôle presque rien d’utile.',
+            'D’après la règle du carré, le roi noir d8 pourrait rattraper le pion a, mais le cavalier le gêne sans pouvoir aider : 1.a6 Rd7 2.a7, et le pion va à dame.',
+          ],
+        },
+        fen: '3k4/1n6/8/P7/8/8/8/7K w - - 0 1',
+        moves: ['a5a6', 'd8d7', 'a6a7'],
+        shapes: [
+          { from: 'a7', to: 'a8', color: 'green' },
+          { circle: 'b7', color: 'red' },
+        ],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Beat the idiot knight', fr: 'Battez le cavalier idiot' },
+        goal: 'win',
+        fen: '3k4/1n6/8/P7/8/8/8/7K w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Push the pawn: the knight cannot reach a8 in time.',
+          fr: 'Poussez le pion : le cavalier ne peut pas atteindre a8 à temps.',
+        },
+      },
+    ],
+  },
 ];
