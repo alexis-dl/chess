@@ -239,3 +239,28 @@ h2 {
     max-height: none;
   }
 }
+
+// ----- exercises in the table of contents -----
+
+.exercises-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 18px 0 8px;
+  color: var(--text-strong);
+  font-size: 0.95em;
+  font-weight: 600;
+
+  .validated {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    color: var(--accent);
+  }
+}
+
+.step-number .mat-icon {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}

@@ -62,6 +62,21 @@ describe('LESSONS', () => {
     }
   });
 
+  it('has legal exercise positions (the side not to move is not in check)', () => {
+    for (const lesson of LESSONS) {
+      for (const exercise of lesson.exercises ?? []) {
+        const board = new Chessboard(utils, parseFen(exercise.fen).state);
+        expect(rules.getAvailableMoves(board).length)
+          .withContext(`${lesson.id}: ${exercise.title.en} has moves`)
+          .toBeGreaterThan(0);
+        board.toggleIsWhiteTurn();
+        expect(rules.isInCheck(board))
+          .withContext(`${lesson.id}: ${exercise.title.en}`)
+          .toBeFalse();
+      }
+    }
+  });
+
   it('has distinct lesson ids', () => {
     const ids = LESSONS.map(lesson => lesson.id);
     expect(new Set(ids).size).toBe(ids.length);

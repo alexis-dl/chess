@@ -17,6 +17,7 @@ import { PromotionComponent } from './chess-game/promotion/promotion.component';
 import { HomeComponent } from './home/home.component';
 import { LearnComponent } from './learn/learn.component';
 import { LessonComponent } from './learn/lesson/lesson.component';
+import { LessonExerciseComponent } from './learn/lesson/lesson-exercise.component';
 import { CourseComponent } from './learn/course/course.component';
 import { OpeningQuizComponent } from './learn/opening-quiz/opening-quiz.component';
 import { YoutubePlayerComponent } from './learn/youtube-player/youtube-player.component';
@@ -71,6 +72,7 @@ import { MatTabsModule } from '@angular/material/tabs';
     QuitComponent,
     LearnComponent,
     LessonComponent,
+    LessonExerciseComponent,
     OpeningQuizComponent,
     YoutubePlayerComponent,
     EvalBarComponent,

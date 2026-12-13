@@ -61,6 +61,28 @@ export const ESSENTIAL_ENDGAME_LESSONS: Lesson[] = [
         ],
       },
     ],
+    exercises: [
+      {
+        title: { en: 'Push the pawn home', fr: 'Menez le pion à dame' },
+        goal: 'win',
+        fen: '8/8/6k1/8/1P6/8/8/7K w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'The king on g6 is outside the square of the pawn once it has moved.',
+          fr: 'Le roi g6 est hors du carré du pion dès qu’il a avancé.',
+        },
+      },
+      {
+        title: { en: 'Catch the pawn', fr: 'Rattrapez le pion' },
+        goal: 'draw',
+        fen: '8/8/6k1/8/1P6/8/8/7K b - - 0 1',
+        player: 'black',
+        hint: {
+          en: 'Step into the square of the pawn, and stay in it.',
+          fr: 'Entrez dans le carré du pion, et restez-y.',
+        },
+      },
+    ],
   },
   {
     id: 'endgame-opposition-sixth-rank',
@@ -110,6 +132,18 @@ export const ESSENTIAL_ENDGAME_LESSONS: Lesson[] = [
         fen: '4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',
         moves: ['e6f6', 'e8d8', 'e5e6', 'd8e8', 'e6e7'],
         shapes: [{ from: 'e7', to: 'e8', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Win with the king on the sixth rank', fr: 'Gagnez avec le roi en sixième rangée' },
+        goal: 'win',
+        fen: '4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Keep your king in front of the pawn until the black king steps aside.',
+          fr: 'Gardez votre roi devant le pion jusqu’à ce que le roi noir s’écarte.',
+        },
       },
     ],
   },
@@ -168,6 +202,28 @@ export const ESSENTIAL_ENDGAME_LESSONS: Lesson[] = [
         ],
       },
     ],
+    exercises: [
+      {
+        title: { en: 'Reach a key square', fr: 'Atteignez une case clé' },
+        goal: 'win',
+        fen: '8/3k4/8/3K4/3P4/8/8/8 b - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Black moves first and must give way: aim for c6, d6 or e6.',
+          fr: 'Les Noirs jouent d’abord et doivent céder : visez c6, d6 ou e6.',
+        },
+      },
+      {
+        title: { en: 'Defend with the opposition', fr: 'Défendez avec l’opposition' },
+        goal: 'draw',
+        fen: '8/3k4/8/3K4/3P4/8/8/8 w - - 0 1',
+        player: 'black',
+        hint: {
+          en: 'Answer every king move by taking the opposition.',
+          fr: 'Répondez à chaque coup du roi blanc en prenant l’opposition.',
+        },
+      },
+    ],
   },
   {
     id: 'endgame-rook-pawn',
@@ -219,6 +275,18 @@ export const ESSENTIAL_ENDGAME_LESSONS: Lesson[] = [
         shapes: [{ circle: 'h8', color: 'green' }],
       },
     ],
+    exercises: [
+      {
+        title: { en: 'Hold the corner', fr: 'Tenez le coin' },
+        goal: 'draw',
+        fen: '7k/8/6K1/7P/8/8/8/8 w - - 0 1',
+        player: 'black',
+        hint: {
+          en: 'Stay on g8 and h8: White can only stalemate you.',
+          fr: 'Restez en g8 et h8 : les Blancs ne peuvent que vous faire pat.',
+        },
+      },
+    ],
   },
   {
     id: 'endgame-shut-in-king',
@@ -256,6 +324,18 @@ export const ESSENTIAL_ENDGAME_LESSONS: Lesson[] = [
           { circle: 'b2', color: 'red' },
           { circle: 'b3', color: 'red' },
         ],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Keep the king shut in', fr: 'Gardez le roi enfermé' },
+        goal: 'draw',
+        fen: '8/8/8/8/8/p7/k1K5/8 b - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Your king only needs c1 and c2.',
+          fr: 'Votre roi n’a besoin que de c1 et c2.',
+        },
       },
     ],
   },

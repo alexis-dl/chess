@@ -13,7 +13,7 @@
           <li>
             <button
               type="button"
-              [class.current]="i === stepIndex"
+              [class.current]="i === stepIndex && exerciseIndex === null"
               (click)="goToStep(i)">
               <span class="step-number">{{ i + 1 }}</span>
               <span>{{ item.title | localize }}</span>
@@ -21,7 +21,40 @@
           </li>
         }
       </ol>
+      @if (lesson.exercises?.length) {
+        <h2 class="exercises-title">
+          {{ 'exercise.title' | t }}
+          @if (progress.isValidated(lesson)) {
+            <mat-icon class="validated">verified</mat-icon>
+          }
+        </h2>
+        <ol class="steps">
+          @for (item of lesson.exercises; track $index; let i = $index) {
+            <li>
+              <button
+                type="button"
+                [class.current]="i === exerciseIndex"
+                (click)="openExercise(i)">
+                <span class="step-number">
+                  @if (progress.isPassed(lesson, i)) {
+                    <mat-icon>check</mat-icon>
+                  } @else {
+                    <mat-icon>sports_esports</mat-icon>
+                  }
+                </span>
+                <span>{{ item.title | localize }}</span>
+              </button>
+            </li>
+          }
+        </ol>
+      }
     </aside>
+    @if (exerciseIndex !== null && lesson.exercises) {
+      <app-lesson-exercise
+        [exercise]="lesson.exercises[exerciseIndex]"
+        [passedBefore]="progress.isPassed(lesson, exerciseIndex)"
+        (passed)="onExercisePassed(exerciseIndex)"></app-lesson-exercise>
+    } @else {
     <main class="board-area">
       <app-chess-board
         [chessBoard]="chessBoard"
@@ -100,7 +133,15 @@
           <mat-icon>arrow_back</mat-icon>
           {{ 'lesson.previous' | t }}
         </button>
-        @if (stepIndex < lesson.steps.length - 1) {
+        @if (stepIndex === lesson.steps.length - 1 && lesson.exercises?.length) {
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="openExercise(0)">
+            {{ 'exercise.start' | t }}
+            <mat-icon>sports_esports</mat-icon>
+          </button>
+        } @else if (stepIndex < lesson.steps.length - 1) {
           <button
             type="button"
             class="btn btn-primary"
@@ -123,6 +164,7 @@
         }
       </footer>
     </section>
+    }
   </div>
 } @else {
   <div class="not-found">

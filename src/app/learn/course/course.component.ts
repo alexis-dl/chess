@@ -5,6 +5,7 @@ import { Localized } from '../../i18n/localized';
 import { Course, COURSES } from '../courses';
 import { LEARN_SECTIONS } from '../learn.component';
 import { Lesson, LESSONS } from '../lessons/lesson.model';
+import { LessonProgressService } from '../lesson/lesson-progress.service';
 
 /** A course: its lessons, grouped (main variations, sidelines...). */
 @Component({
@@ -26,7 +27,10 @@ export class CourseComponent {
     )
   );
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(
+    private route: ActivatedRoute,
+    readonly progress: LessonProgressService
+  ) {}
 
   sectionTitle(course: Course): Localized {
     const section = LEARN_SECTIONS.find(s => s.id === course.section);

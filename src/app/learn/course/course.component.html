@@ -21,6 +21,13 @@
                   lesson.summary | localize
                 }}</span>
               </span>
+              @if (progress.isValidated(lesson)) {
+                <mat-icon
+                  class="validated"
+                  [title]="'exercise.validated' | t"
+                  >verified</mat-icon
+                >
+              }
               <span class="lesson-steps">{{
                 'learn.steps' | t: { count: lesson.steps.length }
               }}</span>

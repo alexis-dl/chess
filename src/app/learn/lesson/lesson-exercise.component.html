@@ -1,0 +1,60 @@
+<main class="board-area">
+  <app-chess-board
+    [chessBoard]="chessBoard"
+    [canMove]="canMove"
+    [orientation]="player"></app-chess-board>
+</main>
+<section class="panel content">
+  <header class="content-header">
+    <span class="step-count">{{ 'exercise.label' | t }}</span>
+    <h2>{{ exercise.title | localize }}</h2>
+  </header>
+
+  <div class="status" [ngClass]="state" role="status">
+    <img
+      class="status-piece"
+      [src]="'assets/chess-pieces/' + player + '-king.svg'"
+      alt="" />
+    <div>
+      <div class="status-title">
+        @switch (state) {
+          @case ('passed') {
+            {{ 'exercise.passed' | t }}
+          }
+          @case ('failed') {
+            {{ 'exercise.failed' | t }}
+          }
+          @case ('thinking') {
+            {{ 'exercise.thinking' | t }}
+          }
+          @default {
+            {{ 'exercise.yourMove' | t }}
+          }
+        }
+      </div>
+      <div class="status-detail">
+        {{ (reason ?? goalKey) | t }}
+      </div>
+    </div>
+  </div>
+
+  @if (exercise.hint; as hint) {
+    <p class="hint">{{ hint | localize }}</p>
+  }
+  @if (passedBefore && state !== 'passed') {
+    <p class="already">
+      <mat-icon>check_circle</mat-icon>
+      {{ 'exercise.alreadyPassed' | t }}
+    </p>
+  }
+  @if (movesText) {
+    <p class="moves">{{ movesText }}</p>
+  }
+
+  <footer class="step-nav">
+    <button type="button" class="btn" (click)="reset()">
+      <mat-icon>replay</mat-icon>
+      {{ 'exercise.retry' | t }}
+    </button>
+  </footer>
+</section>

@@ -15,6 +15,7 @@ import { parseUci } from '../../puzzles/puzzle-moves';
 import { Color } from '../../chess-game/piece.model';
 import { Localized } from '../../i18n/localized';
 import { Course, COURSES } from '../courses';
+import { LessonProgressService } from './lesson-progress.service';
 import { LEARN_SECTIONS, LearnSection } from '../learn.component';
 import {
   Lesson,
@@ -40,6 +41,8 @@ export class LessonComponent implements OnInit, OnDestroy {
   lesson: Lesson | null = null;
   section: LearnSection | null = null;
   stepIndex = 0;
+  /** Exercise shown instead of a step; null for the steps. */
+  exerciseIndex: number | null = null;
   /** Number of moves of the step's line currently played on the board. */
   ply = 0;
   chessBoard!: Chessboard;
@@ -51,8 +54,19 @@ export class LessonComponent implements OnInit, OnDestroy {
   constructor(
     private route: ActivatedRoute,
     private rulesService: RulesService,
-    private chessUtilsService: ChessUtilsService
+    private chessUtilsService: ChessUtilsService,
+    readonly progress: LessonProgressService
   ) {}
+
+  openExercise(index: number): void {
+    this.exerciseIndex = index;
+  }
+
+  onExercisePassed(index: number): void {
+    if (this.lesson) {
+      this.progress.markPassed(this.lesson, index);
+    }
+  }
 
   get step(): LessonStep {
     return (this.lesson as Lesson).steps[this.stepIndex];
@@ -108,6 +122,7 @@ export class LessonComponent implements OnInit, OnDestroy {
       return;
     }
     this.stepIndex = index;
+    this.exerciseIndex = null;
     // notation of the whole line, computed once per step
     const fullLine = this.buildBoard(this.lineLength);
     this.moveItems = formatMoveList(
@@ -130,7 +145,7 @@ export class LessonComponent implements OnInit, OnDestroy {
   /** Arrow keys play through the line. */
   @HostListener('document:keydown', ['$event'])
   onKeyDown(event: KeyboardEvent): void {
-    if (!this.lesson || this.lineLength === 0) {
+    if (!this.lesson || this.lineLength === 0 || this.exerciseIndex !== null) {
       return;
     }
     if (event.key === 'ArrowRight') {

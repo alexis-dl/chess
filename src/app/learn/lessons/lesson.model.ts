@@ -1,4 +1,5 @@
 import { BrushColor } from '../../chess-game/chess-board/annotations';
+import type { Color } from '../../chess-game/piece.model';
 import { Localized } from '../../i18n/localized';
 import type { EndgameThemeId } from '../endgame-themes';
 import type { LearnSectionId } from '../learn.component';
@@ -27,6 +28,19 @@ export interface LessonStep {
   shapes?: LessonShape[];
 }
 
+/**
+ * A test of a lesson against the engine: the player plays its side from the
+ * position, the engine the other one (moving first if it is its turn).
+ */
+export interface LessonExercise {
+  title: Localized;
+  /** Win the position, or hold the draw. */
+  goal: 'win' | 'draw';
+  fen: string;
+  player: Color;
+  hint?: Localized;
+}
+
 export interface Lesson {
   id: string;
   section: LearnSectionId;
@@ -37,6 +51,11 @@ export interface Lesson {
   title: Localized;
   summary: Localized;
   steps: LessonStep[];
+  /**
+   * Exercises after the explanations; passing them all validates the lesson.
+   * Their goal was checked with Stockfish.
+   */
+  exercises?: LessonExercise[];
 }
 
 const INITIAL_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
