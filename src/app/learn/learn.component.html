@@ -25,9 +25,28 @@
               context: { $implicit: lessonsForTheme(theme), section: section }
             "></ng-container>
         } @else {
-          <!-- endgame menu: one card per theme -->
+          <!-- endgame menu: the courses, then one card per theme -->
           <h1>{{ section.title | localize }}</h1>
           <p class="description">{{ section.description | localize }}</p>
+          <div class="entries">
+            @for (course of coursesFor(section.id); track course.id) {
+              <a
+                class="lesson-card course-card"
+                [routerLink]="['/learn', section.id, 'course', course.id]">
+                <mat-icon class="course-icon">menu_book</mat-icon>
+                <span class="lesson-text">
+                  <span class="lesson-title">{{ course.title | localize }}</span>
+                  <span class="lesson-summary">{{
+                    course.summary | localize
+                  }}</span>
+                </span>
+                <span class="lesson-steps">{{
+                  'learn.lessons' | t: { count: lessonCount(course) }
+                }}</span>
+                <mat-icon>chevron_right</mat-icon>
+              </a>
+            }
+          </div>
           <div class="themes">
             @for (theme of endgameThemes; track theme.id) {
               <a

@@ -53,6 +53,27 @@ export const COURSES: Course[] = [
       },
     ],
   },
+  {
+    id: 'essential-endgames',
+    section: 'endgame',
+    title: { en: 'Essential endgames', fr: 'Finales essentielles' },
+    summary: {
+      en: 'The theoretical endgames to know, chapter by chapter. To go further: “100 Endgames You Must Know” by Jesús de la Villa.',
+      fr: 'Les finales théoriques à connaître, chapitre par chapitre. Pour aller plus loin : « 100 finales qu’il faut connaître » de Jesús de la Villa.',
+    },
+    groups: [
+      {
+        title: { en: 'Pawn endings', fr: 'Finales de pions' },
+        lessons: [
+          'endgame-rule-of-the-square',
+          'endgame-opposition-sixth-rank',
+          'endgame-key-squares',
+          'endgame-rook-pawn',
+          'endgame-shut-in-king',
+        ],
+      },
+    ],
+  },
   // announced: shown as "coming soon" until it has lessons
   {
     id: 'jobava-london',

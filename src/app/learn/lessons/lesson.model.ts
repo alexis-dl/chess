@@ -3,6 +3,7 @@ import { Localized } from '../../i18n/localized';
 import type { EndgameThemeId } from '../endgame-themes';
 import type { LearnSectionId } from '../learn.component';
 import { CARO_KANN_LESSONS } from './caro-kann';
+import { ESSENTIAL_ENDGAME_LESSONS } from './essential-endgames';
 
 /** Arrow or circle drawn by the lesson; squares in algebraic notation. */
 export type LessonShape =
@@ -248,4 +249,5 @@ export const LESSONS: Lesson[] = [
     ],
   },
   ...CARO_KANN_LESSONS,
+  ...ESSENTIAL_ENDGAME_LESSONS,
 ];
