@@ -818,4 +818,254 @@ export const ESSENTIAL_ENDGAME_LESSONS: Lesson[] = [
       },
     ],
   },
+  // ----- queen endings -----
+  {
+    id: 'endgame-queen-pawn-seventh',
+    section: 'endgame',
+    endgameTheme: 'queen',
+    course: 'essential-endgames',
+    title: {
+      en: '16. Queen against a pawn on the seventh rank',
+      fr: '16. Dame contre pion en 7e rangée',
+    },
+    summary: {
+      en: 'Against a b, d, e or g-pawn, the queen wins: checks until the king stands in front of its pawn.',
+      fr: 'Contre un pion b, d, e ou g, la dame gagne : des échecs jusqu’à ce que le roi se place devant son pion.',
+    },
+    steps: [
+      {
+        title: { en: 'The winning method', fr: 'La méthode de gain' },
+        text: {
+          en: [
+            'The queen gives checks and pins until the black king has to stand in front of its own pawn, on g1. That gives White one free move: the white king comes one step closer.',
+            '1.Qf4+ Ke2 2.Qg3 Kf1 3.Qf3+ Kg1 4.Kg7! Kh2 5.Qf2 Kh1 6.Qh4+ Kg1 and the same cycle starts again, until the white king is close enough to mate.',
+          ],
+          fr: [
+            'La dame donne des échecs et cloue le pion jusqu’à ce que le roi noir doive se placer devant son propre pion, en g1. Cela donne un temps libre aux Blancs : le roi blanc se rapproche d’un pas.',
+            '1.Df4+ Re2 2.Dg3 Rf1 3.Df3+ Rg1 4.Rg7 ! Rh2 5.Df2 Rh1 6.Dh4+ Rg1 et le même cycle recommence, jusqu’à ce que le roi blanc soit assez proche pour mater.',
+          ],
+        },
+        fen: '6K1/8/3Q4/8/8/8/5kp1/8 w - - 0 1',
+        moves: ['d6f4', 'f2e2', 'f4g3', 'e2f1', 'g3f3', 'f1g1', 'g8g7', 'g1h2', 'f3f2', 'h2h1', 'f2h4', 'h1g1'],
+        shapes: [{ circle: 'g1', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Win against the g-pawn', fr: 'Gagnez contre le pion g' },
+        goal: 'win',
+        fen: '6K1/8/3Q4/8/8/8/5kp1/8 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Force the king in front of the pawn, then bring your king one step closer.',
+          fr: 'Forcez le roi devant son pion, puis rapprochez votre roi d’un pas.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-queen-rook-pawn',
+    section: 'endgame',
+    endgameTheme: 'queen',
+    course: 'essential-endgames',
+    title: {
+      en: '17. Queen against a rook pawn on the seventh rank',
+      fr: '17. Dame contre pion-tour en 7e rangée',
+    },
+    summary: {
+      en: 'Almost always a draw: the king hides in the corner and stalemate saves it.',
+      fr: 'Presque toujours nulle : le roi se cache dans le coin et le pat le sauve.',
+    },
+    steps: [
+      {
+        title: { en: 'Stalemate in the corner', fr: 'Le pat dans le coin' },
+        text: {
+          en: [
+            'Here the queen is on Black’s side. The method of the previous lesson does not work: once the white king is pushed into the corner h8, in front of its pawn, it is stalemate, and the black king cannot use the free move to come closer.',
+            '1...Qg3+ 2.Kf7 Qc7+ 3.Kg8 Qd8+ 4.Kg7: Black gets nowhere, and if the queen ever takes the pawn with the king on h8, it is stalemate.',
+          ],
+          fr: [
+            'Ici la dame est dans le camp noir. La méthode de la leçon précédente ne marche pas : une fois le roi blanc repoussé dans le coin h8, devant son pion, c’est pat, et le roi noir ne peut pas profiter du temps libre pour se rapprocher.',
+            '1...Dg3+ 2.Rf7 Dc7+ 3.Rg8 Dd8+ 4.Rg7 : les Noirs n’avancent pas, et si la dame prend un jour le pion avec le roi en h8, c’est pat.',
+          ],
+        },
+        fen: '8/6KP/8/8/8/3q4/8/2k5 b - - 0 1',
+        moves: ['d3g3', 'g7f7', 'g3c7', 'f7g8', 'c7d8', 'g8g7'],
+        shapes: [{ circle: 'h8', color: 'green' }],
+      },
+      {
+        title: {
+          en: 'The exception: the king is close',
+          fr: 'L’exception : le roi est proche',
+        },
+        text: {
+          en: [
+            'If the black king is close enough, it can take part in the mate. 1...Kf5! 2.Kg8 Kg6!: Black even lets White promote, because every new queen is mated at once.',
+            'Rule: queen against a rook pawn on the seventh rank is a draw, unless the stronger king is already near.',
+          ],
+          fr: [
+            'Si le roi noir est assez proche, il participe au mat. 1...Rf5 ! 2.Rg8 Rg6 ! : les Noirs laissent même les Blancs promouvoir, car la nouvelle dame se fait mater aussitôt.',
+            'À retenir : dame contre pion-tour en 7e rangée, c’est nulle, sauf si le roi du camp fort est déjà proche.',
+          ],
+        },
+        fen: '8/6KP/8/4k3/3q4/8/8/8 b - - 0 1',
+        moves: ['e5f5', 'g7g8', 'f5g6'],
+        shapes: [{ circle: 'g6', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Hold the draw with the pawn', fr: 'Tenez la nulle avec le pion' },
+        goal: 'draw',
+        fen: '8/6KP/8/8/8/3q4/8/2k5 b - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Black moves first. Stay next to your pawn: h8 is your refuge.',
+          fr: 'Les Noirs jouent d’abord. Restez près de votre pion : h8 est votre refuge.',
+        },
+      },
+      {
+        title: { en: 'Mate with the king close', fr: 'Matez avec le roi proche' },
+        goal: 'win',
+        fen: '8/6KP/8/4k3/3q4/8/8/8 b - - 0 1',
+        player: 'black',
+        hint: {
+          en: 'Bring the king to g6 first; the promotion does not matter.',
+          fr: 'Amenez d’abord le roi en g6 ; la promotion n’a pas d’importance.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-queen-bishop-pawn',
+    section: 'endgame',
+    endgameTheme: 'queen',
+    course: 'essential-endgames',
+    title: {
+      en: '18. Queen against a bishop pawn on the seventh rank',
+      fr: '18. Dame contre pion-fou en 7e rangée',
+    },
+    summary: {
+      en: 'Another stalemate trick: taking the pawn with the king in the corner is stalemate.',
+      fr: 'Un autre piège de pat : prendre le pion avec le roi dans le coin, c’est pat.',
+    },
+    steps: [
+      {
+        title: { en: 'The corner again', fr: 'Encore le coin' },
+        text: {
+          en: [
+            'Against a bishop pawn, the defending king can go into the corner instead of in front of its pawn: if the queen takes the pawn, it is stalemate.',
+            '1...Qg2+ 2.Kh7 Qf3 3.Kg7: when the stronger king is far away, Black cannot win.',
+          ],
+          fr: [
+            'Contre un pion-fou, le roi défenseur peut aller dans le coin plutôt que devant son pion : si la dame prend le pion, c’est pat.',
+            '1...Dg2+ 2.Rh7 Df3 3.Rg7 : quand le roi du camp fort est loin, les Noirs ne peuvent pas gagner.',
+          ],
+        },
+        fen: '8/5PK1/8/8/8/8/q7/k7 b - - 0 1',
+        moves: ['a2g2', 'g7h7', 'g2f3', 'h7g7'],
+        shapes: [{ circle: 'h8', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Save the bishop pawn', fr: 'Sauvez le pion-fou' },
+        goal: 'draw',
+        fen: '8/5PK1/8/8/8/8/q7/k7 b - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Black moves first. Keep close to the pawn, and remember h8.',
+          fr: 'Les Noirs jouent d’abord. Restez près du pion, et pensez à h8.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-queen-trap',
+    section: 'endgame',
+    endgameTheme: 'queen',
+    course: 'essential-endgames',
+    title: {
+      en: '19. The trap against the bishop pawn',
+      fr: '19. Le piège contre le pion-fou',
+    },
+    summary: {
+      en: 'Let the pawn promote: with the right king move, the new queen has no useful check.',
+      fr: 'Laisser le pion promouvoir : avec le bon coup de roi, la nouvelle dame n’a aucun échec utile.',
+    },
+    steps: [
+      {
+        title: { en: 'Kb3!', fr: 'Rb3 !' },
+        text: {
+          en: [
+            'Black has just promoted on c1. 1.Kb3! threatens mate on b2 or d1, and the new queen has no check to stop it: 1...Qa3+ 2.Kxa3 Kc1 3.Kb3 Kb1 4.Qb2#.',
+            'The same trap exists with the king coming to d3: when the stronger king is two moves away, think of letting the pawn queen.',
+          ],
+          fr: [
+            'Les Noirs viennent de promouvoir en c1. 1.Rb3 ! menace mat en b2 ou en d1, et la nouvelle dame n’a aucun échec pour l’empêcher : 1...Da3+ 2.Rxa3 Rc1 3.Rb3 Rb1 4.Db2#.',
+            'Le même piège existe avec le roi qui vient en d3 : quand le roi du camp fort est à deux coups, pensez à laisser le pion aller à dame.',
+          ],
+        },
+        fen: '8/8/8/8/2K5/8/4Q3/1kq5 w - - 0 1',
+        moves: ['c4b3', 'c1a3', 'b3a3', 'b1c1', 'a3b3', 'c1b1', 'e2b2'],
+        shapes: [{ circle: 'b1', color: 'red' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Spring the trap', fr: 'Tendez le piège' },
+        goal: 'win',
+        fen: '8/8/8/8/2K5/8/4Q3/1kq5 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Your king, not your queen.',
+          fr: 'Votre roi, pas votre dame.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-queen-against-queen',
+    section: 'endgame',
+    endgameTheme: 'queen',
+    course: 'essential-endgames',
+    title: {
+      en: '20. Queen against queen',
+      fr: '20. Dame contre dame',
+    },
+    summary: {
+      en: 'Checks that drive the king to the line of its queen: the skewer wins it.',
+      fr: 'Des échecs qui amènent le roi sur la ligne de sa dame : l’enfilade la gagne.',
+    },
+    steps: [
+      {
+        title: { en: 'The skewer', fr: 'L’enfilade' },
+        text: {
+          en: [
+            'With the black king and queen on the edge, White checks until the king has to stand on the same line as its queen.',
+            '1.Qc5+ Ka2 2.Qc4+ Ka3 3.Qa6+! Kb4 4.Qxa1: the check on the a-file skewers the queen.',
+          ],
+          fr: [
+            'Avec le roi et la dame noirs au bord, les Blancs donnent des échecs jusqu’à ce que le roi doive se placer sur la même ligne que sa dame.',
+            '1.Dc5+ Ra2 2.Dc4+ Ra3 3.Da6+ ! Rb4 4.Dxa1 : l’échec sur la colonne a met la dame en enfilade.',
+          ],
+        },
+        fen: '8/8/8/8/8/k2K4/2Q5/q7 w - - 0 1',
+        moves: ['c2c5', 'a3a2', 'c5c4', 'a2a3', 'c4a6', 'a3b4', 'a6a1'],
+        shapes: [{ from: 'a6', to: 'a1', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Win the queen', fr: 'Gagnez la dame' },
+        goal: 'win',
+        fen: '8/8/8/8/8/k2K4/2Q5/q7 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Check from c5, and look for the moment the king and queen share a line.',
+          fr: 'Donnez échec depuis c5, et guettez le moment où roi et dame sont sur la même ligne.',
+        },
+      },
+    ],
+  },
 ];

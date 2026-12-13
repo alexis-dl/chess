@@ -94,6 +94,16 @@ export const COURSES: Course[] = [
           'endgame-knight-idiot-square',
         ],
       },
+      {
+        title: { en: 'Queen endings', fr: 'Finales de dame' },
+        lessons: [
+          'endgame-queen-pawn-seventh',
+          'endgame-queen-rook-pawn',
+          'endgame-queen-bishop-pawn',
+          'endgame-queen-trap',
+          'endgame-queen-against-queen',
+        ],
+      },
     ],
   },
   // announced: shown as "coming soon" until it has lessons
