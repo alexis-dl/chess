@@ -166,6 +166,10 @@ export class LessonExerciseComponent implements OnChanges, DoCheck, OnDestroy {
       this.end('failed', 'exercise.reason.losing');
       return;
     }
+    if (goal === 'win' && this.opponentCannotWin()) {
+      this.end('passed', 'exercise.reason.bareKing');
+      return;
+    }
     if (goal === 'win' && this.hasNewQueen()) {
       this.end('passed', 'exercise.reason.queened');
       return;

@@ -339,4 +339,238 @@ export const ESSENTIAL_ENDGAME_LESSONS: Lesson[] = [
       },
     ],
   },
+  // ----- rook against minor piece -----
+  {
+    id: 'endgame-rook-bishop-wrong-corner',
+    section: 'endgame',
+    endgameTheme: 'imbalances',
+    course: 'essential-endgames',
+    title: {
+      en: '6. Rook against bishop: the wrong corner',
+      fr: '6. Tour contre fou : le mauvais coin',
+    },
+    summary: {
+      en: 'A king in the corner of its bishop’s colour loses: back-rank checks cannot be blocked.',
+      fr: 'Un roi dans le coin de la couleur de son fou perd : les échecs du couloir ne peuvent pas être parés.',
+    },
+    steps: [
+      {
+        title: { en: 'The wrong corner', fr: 'Le mauvais coin' },
+        text: {
+          en: [
+            'The black bishop moves on dark squares, and h8 is a dark corner. If the black king runs there, a rook check on the back rank cannot be blocked: the square between, g8, is a light square.',
+            '1...Kh8? 2.Rf8#. In the wrong corner, every back-rank check is a mate threat.',
+          ],
+          fr: [
+            'Le fou noir se déplace sur les cases noires, et h8 est un coin noir. Si le roi noir s’y réfugie, un échec de la tour sur la dernière rangée ne peut pas être paré : la case intermédiaire, g8, est une case blanche.',
+            '1...Rh8 ? 2.Tf8#. Dans le mauvais coin, chaque échec du couloir est une menace de mat.',
+          ],
+        },
+        fen: '6k1/5R2/6K1/8/8/8/8/6b1 b - - 0 1',
+        moves: ['g8h8', 'f7f8'],
+        shapes: [
+          { circle: 'g8', color: 'red' },
+          { from: 'f8', to: 'h8', color: 'red' },
+        ],
+      },
+      {
+        title: {
+          en: 'Hunting the bishop',
+          fr: 'La chasse au fou',
+        },
+        text: {
+          en: [
+            'Black keeps the king on g8 and moves the bishop, but White combines threats against the bishop with mate threats: 1...Bh2 2.Rf1! Bg3 3.Rg1 Bh4 4.Kh5, and the bishop is lost.',
+            'The bishop cannot both escape and keep an eye on the mate squares. There is never a stalemate: the black king can always move in its corner.',
+          ],
+          fr: [
+            'Les Noirs gardent le roi en g8 et déplacent le fou, mais les Blancs combinent les attaques du fou et les menaces de mat : 1...Fh2 2.Tf1 ! Fg3 3.Tg1 Fh4 4.Rh5, et le fou est perdu.',
+            'Le fou ne peut pas à la fois fuir et surveiller les cases de mat. Il n’y a jamais de pat : le roi noir peut toujours bouger dans son coin.',
+          ],
+        },
+        fen: '6k1/5R2/6K1/8/8/8/8/6b1 b - - 0 1',
+        moves: ['g1h2', 'f7f1', 'h2g3', 'f1g1', 'g3h4', 'g6h5', 'g8f7', 'h5h4'],
+        shapes: [{ circle: 'h4', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Win against the bishop', fr: 'Gagnez contre le fou' },
+        goal: 'win',
+        fen: '6k1/5R2/6K1/8/8/8/8/6b1 b - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Attack the bishop with the rook while keeping your king on g6.',
+          fr: 'Attaquez le fou avec la tour en gardant votre roi en g6.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-rook-bishop-right-corner',
+    section: 'endgame',
+    endgameTheme: 'imbalances',
+    course: 'essential-endgames',
+    title: {
+      en: '7. Rook against bishop: the right corner',
+      fr: '7. Tour contre fou : le bon coin',
+    },
+    summary: {
+      en: 'In the corner of the other colour, the bishop blocks the checks and stalemate saves the day.',
+      fr: 'Dans le coin de l’autre couleur, le fou pare les échecs et le pat sauve la partie.',
+    },
+    steps: [
+      {
+        title: { en: 'The bishop as a shield', fr: 'Le fou en bouclier' },
+        text: {
+          en: [
+            'Now the bishop moves on light squares, and the king is in the dark corner h8: g8 is a light square, where the bishop can block a check on the back rank.',
+            '1...Be6 2.Rb8+ Bg8 3.Rf8: the bishop is pinned, the white king takes g7 and h7, and it is stalemate. White cannot keep the pin and make progress.',
+          ],
+          fr: [
+            'Cette fois le fou se déplace sur les cases blanches, et le roi est dans le coin noir h8 : g8 est une case blanche, où le fou peut parer un échec sur la dernière rangée.',
+            '1...Fe6 2.Tb8+ Fg8 3.Tf8 : le fou est cloué, le roi blanc prend g7 et h7, et c’est pat. Les Blancs ne peuvent pas garder le clouage et progresser.',
+          ],
+        },
+        fen: '7k/1R6/7K/8/2b5/8/8/8 b - - 0 1',
+        moves: ['c4e6', 'b7b8', 'e6g8', 'b8f8'],
+        shapes: [
+          { circle: 'g8', color: 'green' },
+          { circle: 'h8', color: 'green' },
+        ],
+      },
+      {
+        title: { en: 'The drawing rule', fr: 'La règle de la nulle' },
+        text: {
+          en: [
+            'Rule: with rook against bishop, the defending king must head for the corner of the colour opposite to its bishop. There, it is a draw; in the other corner, it loses.',
+            'In the middle of the board, the king and bishop stay close together and the king slides towards the right corner.',
+          ],
+          fr: [
+            'À retenir : avec tour contre fou, le roi défenseur doit filer vers le coin de la couleur opposée à son fou. Là, c’est nulle ; dans l’autre coin, il perd.',
+            'Au centre de l’échiquier, le roi et le fou restent groupés et le roi glisse vers le bon coin.',
+          ],
+        },
+        fen: '7k/1R6/7K/8/2b5/8/8/8 b - - 0 1',
+        moves: ['h8g8', 'h6g6', 'g8f8'],
+        shapes: [{ circle: 'h8', color: 'green' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Hold the right corner', fr: 'Tenez le bon coin' },
+        goal: 'draw',
+        fen: '7k/1R6/7K/8/2b5/8/8/8 b - - 0 1',
+        player: 'black',
+        hint: {
+          en: 'Keep the bishop ready to block on g8, and never leave it where the rook can take it.',
+          fr: 'Gardez le fou prêt à parer en g8, et ne le laissez jamais à portée de la tour.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-rook-knight-edge',
+    section: 'endgame',
+    endgameTheme: 'imbalances',
+    course: 'essential-endgames',
+    title: {
+      en: '8. Rook against knight: on the edge',
+      fr: '8. Tour contre cavalier : à la bande',
+    },
+    summary: {
+      en: 'King and knight stay together on the edge: a draw, as long as the knight is not pinned.',
+      fr: 'Roi et cavalier restent groupés à la bande : nulle, tant que le cavalier n’est pas cloué.',
+    },
+    steps: [
+      {
+        title: { en: 'Stay together', fr: 'Rester groupés' },
+        text: {
+          en: [
+            'With White to move, it is a draw: the knight stays next to its king and covers the squares in front of it, so that there is no back-rank mate.',
+            '1.Nf2+ Ke3 2.Nd1+ Kf3 3.Nc3 Rc2 4.Nd1 Re2+ 5.Kf1: the knight comes back to the king every time.',
+          ],
+          fr: [
+            'Les Blancs au trait, c’est nulle : le cavalier reste à côté de son roi et couvre les cases devant lui, pour éviter le mat du couloir.',
+            '1.Cf2+ Re3 2.Cd1+ Rf3 3.Cc3 Tc2 4.Cd1 Te2+ 5.Rf1 : le cavalier revient chaque fois près du roi.',
+          ],
+        },
+        fen: '8/8/8/8/8/3k4/r7/3NK3 w - - 0 1',
+        moves: ['d1f2', 'd3e3', 'f2d1', 'e3f3', 'd1c3', 'a2c2', 'c3d1', 'c2e2', 'e1f1'],
+        shapes: [{ circle: 'd1', color: 'green' }],
+      },
+      {
+        title: { en: 'Beware of the pin', fr: 'Gare au clouage' },
+        text: {
+          en: [
+            'Same position with Black to move: 1...Ra1! pins the knight against the king. 2.Kf2 Rxd1, and the knight is lost: Black wins.',
+            'Staying together is not enough: the knight must not stand on the same line as its king when the rook can pin it.',
+          ],
+          fr: [
+            'Même position avec les Noirs au trait : 1...Ta1 ! cloue le cavalier contre le roi. 2.Rf2 Txd1, et le cavalier est perdu : les Noirs gagnent.',
+            'Rester groupés ne suffit pas : le cavalier ne doit pas se trouver sur la même ligne que son roi quand la tour peut le clouer.',
+          ],
+        },
+        fen: '8/8/8/8/8/3k4/r7/3NK3 b - - 0 1',
+        moves: ['a2a1', 'e1f2', 'a1d1'],
+        shapes: [{ from: 'a1', to: 'd1', color: 'red' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Hold with king and knight', fr: 'Tenez avec roi et cavalier' },
+        goal: 'draw',
+        fen: '8/8/8/8/8/3k4/r7/3NK3 w - - 0 1',
+        player: 'white',
+        hint: {
+          en: 'Keep the knight next to your king, and off the lines where the rook could pin it.',
+          fr: 'Gardez le cavalier près de votre roi, et hors des lignes où la tour pourrait le clouer.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'endgame-rook-knight-corner',
+    section: 'endgame',
+    endgameTheme: 'imbalances',
+    course: 'essential-endgames',
+    title: {
+      en: '9. Rook against knight: in the corner',
+      fr: '9. Tour contre cavalier : dans le coin',
+    },
+    summary: {
+      en: 'Pushed into the corner, king and knight lose: the knight runs out of squares.',
+      fr: 'Repoussés dans le coin, roi et cavalier perdent : le cavalier manque de cases.',
+    },
+    steps: [
+      {
+        title: { en: 'No room in the corner', fr: 'Pas de place dans le coin' },
+        text: {
+          en: [
+            'In the corner, the knight has very few squares, and the king even fewer. With Black to move, 1...Rh2# at once.',
+            'With White to move, it is still lost: 1.Nf3 Kxf3 2.Kg1 Rb1+ 3.Kh2 Ra1 4.Kh3 Rh1#. The defender must avoid the corner at all costs.',
+          ],
+          fr: [
+            'Dans le coin, le cavalier a très peu de cases, et le roi encore moins. Les Noirs au trait jouent 1...Th2# tout de suite.',
+            'Les Blancs au trait, c’est perdu quand même : 1.Cf3 Rxf3 2.Rg1 Tb1+ 3.Rh2 Ta1 4.Rh3 Th1#. Le défenseur doit éviter le coin à tout prix.',
+          ],
+        },
+        fen: '8/8/8/8/8/6k1/1r6/6NK w - - 0 1',
+        moves: ['g1f3', 'g3f3', 'h1g1', 'b2b1', 'g1h2', 'b1a1', 'h2h3', 'a1h1'],
+        shapes: [{ circle: 'h3', color: 'red' }],
+      },
+    ],
+    exercises: [
+      {
+        title: { en: 'Mate in the corner', fr: 'Matez dans le coin' },
+        goal: 'win',
+        fen: '8/8/8/8/8/6k1/1r6/6NK w - - 0 1',
+        player: 'black',
+        hint: {
+          en: 'White moves first. Take the knight if it is offered, then mate on the edge.',
+          fr: 'Les Blancs jouent d’abord. Prenez le cavalier s’il s’offre, puis matez à la bande.',
+        },
+      },
+    ],
+  },
 ];

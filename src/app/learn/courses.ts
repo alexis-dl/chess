@@ -72,6 +72,18 @@ export const COURSES: Course[] = [
           'endgame-shut-in-king',
         ],
       },
+      {
+        title: {
+          en: 'Rook against minor piece',
+          fr: 'Tour contre pièce mineure',
+        },
+        lessons: [
+          'endgame-rook-bishop-wrong-corner',
+          'endgame-rook-bishop-right-corner',
+          'endgame-rook-knight-edge',
+          'endgame-rook-knight-corner',
+        ],
+      },
     ],
   },
   // announced: shown as "coming soon" until it has lessons
